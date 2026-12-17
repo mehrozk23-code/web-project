@@ -1,0 +1,34 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f4f6f8; color: #172033; }
+a { color: #174ea6; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 24px; background: #14213d; color: white; flex-wrap: wrap; }
+.nav a, .link-button { color: white; text-decoration: none; }
+.brand { font-weight: bold; }
+.nav-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.link-button { border: 0; background: transparent; cursor: pointer; font-size: 16px; }
+.container { max-width: 1100px; margin: 24px auto; padding: 0 16px 40px; }
+h1, h2, h3 { margin-top: 0; }
+.card { display: block; background: white; border: 1px solid #dfe3e8; border-radius: 8px; padding: 16px; margin-bottom: 16px; text-decoration: none; color: inherit; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.narrow { max-width: 520px; margin: 0 auto; }
+form { display: grid; gap: 12px; }
+label { display: grid; gap: 6px; font-weight: bold; }
+input, select, textarea { width: 100%; padding: 10px; border: 1px solid #b9c1cc; border-radius: 5px; font: inherit; }
+textarea { min-height: 100px; }
+button, .button { display: inline-block; padding: 10px 14px; border: 0; border-radius: 5px; background: #174ea6; color: white; text-decoration: none; cursor: pointer; font: inherit; text-align: center; }
+button.secondary, .button.secondary { background: #64748b; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+.actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+.filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: end; margin-bottom: 16px; }
+.table-wrap { overflow-x: auto; background: white; border: 1px solid #dfe3e8; border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px; border-bottom: 1px solid #e6e9ed; text-align: left; }
+.message { padding: 10px; border-radius: 5px; margin: 12px 0; }
+.message.error { background: #fee2e2; color: #991b1b; }
+.message.success { background: #dcfce7; color: #166534; }
+.empty-state { padding: 24px; background: white; border: 1px solid #dfe3e8; text-align: center; }
+@media (max-width: 700px) {
+  .nav { align-items: flex-start; }
+  .nav-links { width: 100%; }
+  .container { margin-top: 16px; }
+}
