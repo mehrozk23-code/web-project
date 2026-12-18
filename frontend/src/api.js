@@ -11,10 +11,15 @@ export async function api(path, options = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(`${API_URL}${path}`, {
-    ...options,
-    headers
-  });
+  let response;
+  try {
+    response = await fetch(`${API_URL}${path}`, {
+      ...options,
+      headers
+    });
+  } catch {
+    throw new Error("Cannot reach the server. Please check the connection.");
+  }
 
   let data = {};
   try {
@@ -24,6 +29,12 @@ export async function api(path, options = {}) {
   }
 
   if (!response.ok) {
+    if (response.status === 401) {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      window.dispatchEvent(new CustomEvent("auth:expired"));
+    }
+
     throw new Error(data.message || "Request failed.");
   }
 
